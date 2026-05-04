@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meli SARL – Graviers & Sable de Qualité</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-dark: #1a3d2b;
+      --green-mid: #2d6a4f;
+      --green-light: #52b788;
+      --green-pale: #d8f3dc;
+      --white: #f9fafb;
+      --sand: #e9c46a;
+      --stone: #b7b7a4;
+      --text: #1c1c1e;
+      --text-light: #6b7280;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(26, 61, 43, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--sand);
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+    .logo span { color: #fff; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sand); }
+    .nav-cta {
+      background: var(--sand);
+      color: var(--green-dark) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 600 !important;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, #1b4332 100%);
+      display: flex; align-items: center;
+      padding: 100px 5% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { max-width: 600px; z-index: 1; animation: fadeUp 0.8s ease both; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(233,196,106,0.2);
+      border: 1px solid var(--sand);
+      color: var(--sand);
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 em { color: var(--sand); font-style: normal; }
+    .hero p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--sand);
+      color: var(--green-dark);
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(233,196,106,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(233,196,106,0.5); }
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.4);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem; flex-wrap: wrap;
+    }
+    .stat { color: #fff; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--sand);
+      display: block;
+    }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+
+    .hero-visual {
+      position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+      width: 380px; height: 380px;
+      background: radial-gradient(circle at 40% 40%, var(--green-light), var(--green-dark));
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+      opacity: 0.3;
+      animation: morph 8s ease-in-out infinite;
+    }
+    @keyframes morph {
+      0%,100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+      50% { border-radius: 60% 40% 30% 70% / 50% 60% 40% 60%; }
+    }
+
+    /* SECTION TITLES */
+    section { padding: 80px 5%; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      color: var(--green-dark);
+      margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--text-light); font-size: 1rem; line-height: 1.7; max-width: 550px; }
+
+    /* PRODUITS */
+    #produits { background: var(--white); }
+    .produits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .produit-card {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      transition: transform 0.3s, box-shadow 0.3s;
+      background: #fff;
+    }
+    .produit-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+    .produit-img {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      position: relative;
+    }
+    .produit-img.gravier { background: linear-gradient(135deg, #6b7280, #9ca3af); }
+    .produit-img.sable { background: linear-gradient(135deg, #d4a017, #e9c46a); }
+    .produit-img.concasse { background: linear-gradient(135deg, #4b5563, #6b7280); }
+    .produit-img.tout-venant { background: linear-gradient(135deg, #92400e, #b45309); }
+    .produit-badge {
+      position: absolute; top: 12px; right: 12px;
+      background: var(--green-mid);
+      color: #fff;
+      padding: 0.2rem 0.7rem;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .produit-body { padding: 1.2rem; }
+    .produit-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--green-dark); }
+    .produit-body p { font-size: 0.85rem; color: var(--text-light); margin-bottom: 1rem; line-height: 1.5; }
+    .produit-price { font-size: 1.1rem; font-weight: 700; color: var(--green-mid); margin-bottom: 0.8rem; }
+    .produit-price span { font-size: 0.75rem; color: var(--text-light); font-weight: 400; }
+    .btn-order {
+      display: block; width: 100%; text-align: center;
+      background: var(--green-pale);
+      color: var(--green-dark);
+      padding: 0.65rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-order:hover { background: var(--green-light); color: #fff; }
+
+    /* POURQUOI NOUS */
+    #avantages { background: var(--green-dark); }
+    #avantages .section-label { color: var(--sand); }
+    #avantages .section-title { color: #fff; }
+    #avantages .section-sub { color: rgba(255,255,255,0.65); }
+    .avantages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .avantage-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: background 0.3s;
+    }
+    .avantage-card:hover { background: rgba(255,255,255,0.1); }
+    .avantage-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .avantage-card h3 { color: var(--sand); font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .avantage-card p { color: rgba(255,255,255,0.6); font-size: 0.85rem; line-height: 1.6; }
+
+    /* COMMANDER */
+    #commander { background: var(--green-pale); }
+    .commander-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+    .commander-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--green-dark);
+      margin-bottom: 1rem;
+    }
+    .commander-info p { color: var(--text-light); line-height: 1.7; margin-bottom: 1.5rem; }
+    .whatsapp-btn {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      background: #25d366;
+      color: #fff;
+      padding: 0.9rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+    }
+    .whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+
+    .form-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    }
+    .form-card h3 { font-size: 1.2rem; font-weight: 700; color: var(--green-dark); margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-light); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      transition: border-color 0.2s;
+      outline: none;
+      background: #fafafa;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--green-mid); background: #fff; }
+    .form-group textarea { height: 90px; resize: vertical; }
+    .form-submit {
+      width: 100%;
+      background: var(--green-mid);
+      color: #fff;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .form-submit:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    /* CONTACT */
+    #contact { background: #fff; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .contact-card {
+      background: var(--green-pale);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .contact-card .icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .contact-card h4 { font-size: 0.85rem; font-weight: 700; color: var(--green-dark); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .contact-card p { font-size: 0.9rem; color: var(--text-light); }
+    .contact-card a { color: var(--green-mid); text-decoration: none; font-weight: 600; }
+
+    /* MAP PLACEHOLDER */
+    .map-placeholder {
+      margin-top: 2rem;
+      height: 250px;
+      background: linear-gradient(135deg, var(--green-pale), #b7e4c7);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 0.5rem;
+      color: var(--green-dark);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 2px dashed var(--green-light);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--green-dark);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 2rem 5%;
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--sand); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .commander-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-visual { display: none; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Meli <span>SARL</span></div>
+  <ul class="nav-links">
+    <li><a href="#produits">Produits</a></li>
+    <li><a href="#avantages">Pourquoi nous</a></li>
+    <li><a href="#commander">Commander</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#commander" class="nav-cta">Commander</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <div class="hero-badge">⛏️ Matériaux de Construction</div>
+    <h1>Graviers & Sable<br/>de <em>Haute Qualité</em></h1>
+    <p>Meli SARL vous fournit les meilleurs matériaux pour vos chantiers. Livraison rapide, prix compétitifs et qualité garantie pour tous vos projets de construction.</p>
+    <div class="hero-btns">
+      <a href="#commander" class="btn-primary">🛒 Commander maintenant</a>
+      <a href="#produits" class="btn-secondary">Voir nos produits</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Clients satisfaits</span></div>
+      <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Années d'expérience</span></div>
+      <div class="stat"><span class="stat-num">24h</span><span class="stat-label">Délai de livraison</span></div>
+    </div>
+  </div>
+  <div class="hero-visual"></div>
+</section>
+
+<!-- PRODUITS -->
+<section id="produits">
+  <div class="section-label">Nos Produits</div>
+  <div class="section-title">Ce que nous proposons</div>
+  <p class="section-sub">Des matériaux sélectionnés avec soin pour garantir la qualité de vos constructions.</p>
+
+  <div class="produits-grid">
+    <div class="produit-card">
+      <div class="produit-img concasse">🏗️<span class="produit-badge">Populaire</span></div>
+      <div class="produit-body">
+        <h3>Béton</h3>
+        <p>Béton de qualité supérieure pour vos dalles, fondations et constructions en béton armé.</p>
+        <div class="produit-price">85 000 XAF <span>/ m³</span></div>
+        <a href="#commander" class="btn-order">Commander</a>
+      </div>
+    </div>
+    <div class="produit-card">
+      <div class="produit-img gravier">🪨<span class="produit-badge">Best-seller</span></div>
+      <div class="produit-body">
+        <h3>Gravier 5/15</h3>
+        <p>Gravier calibré 5 à 15 mm, idéal pour béton, fondations et travaux de maçonnerie.</p>
+        <div class="produit-price">9 500 XAF <span>/ tonne</span></div>
+        <a href="#commander" class="btn-order">Commander</a>
+      </div>
+    </div>
+    <div class="produit-card">
+      <div class="produit-img tout-venant">🏔️</div>
+      <div class="produit-body">
+        <h3>Gravier 15/25</h3>
+        <p>Gravier gros calibre 15 à 25 mm, parfait pour remblais, drainages et routes.</p>
+        <div class="produit-price">9 000 XAF <span>/ tonne</span></div>
+        <a href="#commander" class="btn-order">Commander</a>
+      </div>
+    </div>
+    <div class="produit-card">
+      <div class="produit-img sable">🏖️</div>
+      <div class="produit-body">
+        <h3>Sable Carrière</h3>
+        <p>Sable de carrière propre et fin, pour enduits, maçonnerie et béton de qualité.</p>
+        <div class="produit-price">5 000 XAF <span>/ tonne</span></div>
+        <a href="#commander" class="btn-order">Commander</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVANTAGES -->
+<section id="avantages">
+  <div class="section-label">Pourquoi Nous Choisir</div>
+  <div class="section-title" style="color:#fff">Nos engagements</div>
+  <p class="section-sub">Nous nous engageons à vous fournir le meilleur service à chaque commande.</p>
+  <div class="avantages-grid">
+    <div class="avantage-card">
+      <div class="avantage-icon">🚚</div>
+      <h3>Livraison Rapide</h3>
+      <p>Livraison en 24h à 48h directement sur votre chantier, où que vous soyez.</p>
+    </div>
+    <div class="avantage-card">
+      <div class="avantage-icon">✅</div>
+      <h3>Qualité Garantie</h3>
+      <p>Tous nos matériaux sont contrôlés et certifiés pour vos constructions.</p>
+    </div>
+    <div class="avantage-card">
+      <div class="avantage-icon">💰</div>
+      <h3>Prix Compétitifs</h3>
+      <p>Les meilleurs prix du marché avec des remises pour les grosses commandes.</p>
+    </div>
+    <div class="avantage-card">
+      <div class="avantage-icon">📞</div>
+      <h3>Support 7j/7</h3>
+      <p>Notre équipe est disponible tous les jours pour répondre à vos questions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMMANDER -->
+<section id="commander">
+  <div class="section-label">Passer Commande</div>
+  <div class="section-title">Commandez facilement</div>
+  <p class="section-sub">Remplissez le formulaire ou contactez-nous directement sur WhatsApp.</p>
+
+  <div class="commander-wrapper">
+    <div class="commander-info">
+      <h3>Commande rapide via WhatsApp</h3>
+      <p>Envoyez-nous votre commande directement sur WhatsApp pour une réponse immédiate. Précisez le produit, la quantité et votre adresse de livraison.</p>
+      <a href="https://wa.me/237699356555?text=Bonjour%20Meli%20SARL%2C%20je%20voudrais%20commander%20:" class="whatsapp-btn" target="_blank">
+        💬 Commander sur WhatsApp
+      </a>
+      <br/><br/>
+      <h3>Nos horaires</h3>
+      <p>🕗 Lundi – Vendredi : 7h00 – 18h00<br/>🕗 Samedi : 8h00 – 14h00<br/>📍 Livraison dans toute la région</p>
+    </div>
+
+    <div class="form-card">
+      <h3>📋 Formulaire de commande</h3>
+      <div class="form-group">
+        <label>Votre nom complet</label>
+        <input type="text" placeholder="Ex: Preston Olem"/>
+      </div>
+      <div class="form-group">
+        <label>Numéro de téléphone</label>
+        <input type="tel" placeholder="Ex: +237 6XX XXX XXX"/>
+      </div>
+      <div class="form-group">
+        <label>Produit souhaité</label>
+        <select>
+          <option>Béton (85 000 XAF/m³)</option>
+          <option>Gravier 5/15 (9 500 XAF/tonne)</option>
+          <option>Gravier 15/25 (9 000 XAF/tonne)</option>
+          <option>Sable Carrière (5 000 XAF/tonne)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Quantité (en tonnes)</label>
+        <input type="number" placeholder="Ex: 5"/>
+      </div>
+      <div class="form-group">
+        <label>Adresse de livraison</label>
+        <textarea placeholder="Précisez votre quartier, rue ou point de repère..."></textarea>
+      </div>
+      <button class="form-submit" onclick="envoyerCommande()">🛒 Envoyer la commande</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <div class="section-title">Nous contacter</div>
+  <p class="section-sub">Plusieurs façons de nous joindre, choisissez celle qui vous convient.</p>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="icon">📞</div>
+      <h4>Téléphone</h4>
+      <p><a href="tel:+237699356554">+237 699 356 554</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">💬</div>
+      <h4>WhatsApp</h4>
+      <p><a href="https://wa.me/237699356554">+237 699 356 554</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">📧</div>
+      <h4>Email</h4>
+      <p><a href="mailto:contact@melisarl.cm">contact@melisarl.cm</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">📍</div>
+      <h4>Localisation</h4>
+      <p>Yaoundé / Douala, Cameroun</p>
+    </div>
+  </div>
+
+  <div class="map-placeholder">
+    🗺️
+    <span>Carte Google Maps — À intégrer avec votre adresse exacte</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Meli SARL</strong> — Tous droits réservés. Graviers & Sable de Qualité.</p>
+  <p style="margin-top:0.5rem">Fait avec ❤️ pour vous servir mieux.</p>
+</footer>
+
+<script>
+  function envoyerCommande() {
+    const nom = document.querySelectorAll('input')[0].value;
+    const tel = document.querySelectorAll('input')[1].value;
+    const produit = document.querySelector('select').value;
+    const quantite = document.querySelectorAll('input')[2].value;
+    const adresse = document.querySelector('textarea').value;
+
+    if (!nom || !tel || !quantite || !adresse) {
+      alert('⚠️ Veuillez remplir tous les champs.');
+      return;
+    }
+
+    const msg = `Bonjour Meli SARL ! Je voudrais passer une commande :%0A%0A👤 Nom: ${nom}%0A📞 Tél: ${tel}%0A🪨 Produit: ${produit}%0A⚖️ Quantité: ${quantite} tonne(s)%0A📍 Adresse: ${adresse}`;
+    window.open(`https://wa.me/237699356554?text=${msg}`, '_blank');
+  }
+</script>
+
+</body>
+</html>
